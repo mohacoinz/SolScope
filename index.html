@@ -1,22 +1,22 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SolScope • Solana pool intelligence</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SolScope • Crypto markets & Solana pools</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#162341;font:16px/1.48 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main,header,footer{width:min(1210px,93%);margin:auto}nav{background:#101d3c;color:white}header,.row,.brand,form,.tabs,.coin{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{padding:18px 0}.brand{font-weight:750;letter-spacing:-1px;font-size:25px}.brand svg{width:35px}button,input,select{font:inherit;color:inherit;border:1px solid #d9e0ee;background:white;border-radius:10px;padding:10px 14px;min-width:0}button,select,summary{cursor:pointer}button,select{font-size:14px;font-weight:600}button:hover,button.on{background:#e8edff;color:#344bce;border-color:#a6b5ff}form{flex:1;max-width:580px;background:#243251;border-radius:11px;padding:5px 6px 5px 15px}input{flex:1;width:100%;background:none;border:none;padding:7px 0}input::placeholder{color:#bec8e1}form button{background:#6778fa;color:white;border:0}a{color:#4356c9;text-decoration:none}nav a{color:#dee6ff;font-size:14px}.line{font-size:14px;padding:16px 0;flex-wrap:wrap;gap:8px}.badge{font-size:13px;color:#814512;background:#fff0d6;padding:5px 10px;border-radius:7px;font-weight:650}.live{color:#086b56;background:#d9faf0}small,footer,.muted{color:#60708a;font-size:14px}.tabs{overflow:auto;gap:9px;padding:0 0 10px}.tabs button{text-align:left;flex:none;min-width:160px}.tabs small{display:block;font-size:13px;margin-top:3px}.tabs .on{box-shadow:inset 0 0 0 1px #6476ef}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-1px;overflow-wrap:anywhere}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:15px}section,article,details{background:white;border:1px solid #e0e6f0;border-radius:18px;box-shadow:0 3px 7px #193c7105;padding:22px;min-width:0}.identity{padding:12px 0 18px;flex-wrap:wrap}.icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#5a56ef,#19bfc9);color:white;font-size:24px;font-weight:800;flex:none}.icon img{width:100%;height:100%;border-radius:50%}.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:16px;margin-bottom:16px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.metrics article{padding:16px 20px}.val{font-size:24px;letter-spacing:-.8px;font-weight:700;display:block;margin:4px 0}.big{font-size:32px;letter-spacing:-1.2px;font-weight:700}.pos{color:#00836a}.neg{color:#bf3a55}#chart{position:relative;touch-action:pan-y}#chart svg{width:100%;display:block}#tip{position:absolute;top:4px;background:#142341;color:white;font-size:13px;padding:6px;border-radius:6px;pointer-events:none}#ranges{display:flex;gap:4px}#ranges button{padding:6px 10px;border:none}.dark{background:linear-gradient(135deg,#192a50,#101c37);color:white;border:none}.dark small{color:#c0cbe3}.meter{background:#e9edf6;height:8px;border-radius:9px;overflow:hidden;margin:7px 0 13px}.dark .meter{background:#374969}.meter div{height:100%;border-radius:9px}#dial{max-width:215px;margin:0 auto}#dial svg{display:block;width:100%}.caption{font-size:14px;line-height:1.55;color:#566681;margin-top:12px}.dark .caption{color:#cad6f1}.thin{border-top:1px solid #e4eaf4;margin-top:14px;padding-top:14px}#order{accent-color:#5565e8;display:block;margin:12px 0}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}td,th{padding:12px 10px;border-bottom:1px solid #e6ebf3}th{color:#60708a;font-weight:500}td:first-child,th:first-child{text-align:left}tr.active{background:#f0f3ff}td button{background:none;border:0;color:#4356c9;padding:3px}summary{font-weight:650}details,footer{margin-top:16px}details p{margin:12px 0}footer{padding-bottom:28px}.wrap{flex-wrap:wrap}#notice{color:#9c4718;font-size:14px}#network{font-size:13px;color:#a6f3d9}#network:before{content:'◆ ';color:#6deacd}#identityLinks{overflow-wrap:anywhere}#price{overflow-wrap:anywhere}.pane{overflow-x:auto}#summary{font-size:14px}#summary strong{color:#3549ba}#ticker{min-width:0}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr);gap:9px}header{flex-wrap:wrap}form{order:3;flex-basis:100%;max-width:none}#network{margin-left:auto}section,article,details{padding:16px}.metrics article{padding:13px}.val{font-size:21px}.big{font-size:27px}.line{font-size:13px}.brand{font-size:23px}h1{font-size:22px}#ranges button{padding:6px 8px}.grid{gap:12px}.identity{padding-top:6px}.tabs button{min-width:140px}.icon{width:41px;height:41px}.row{gap:8px}#state{font-size:13px}#dial{max-width:185px}nav a{font-size:13px}}
-</style><body>
+[hidden]{display:none!important}#matches{display:grid;gap:8px;max-height:52vh;overflow:auto}#matches button{text-align:left;white-space:normal;overflow-wrap:anywhere}#market{margin:15px 0;border-top:4px solid #4966da}#quote{overflow-wrap:anywhere}#market p{margin:10px 0}#state{overflow-wrap:anywhere}</style><body>
 <nav><header><div class="brand"><svg viewBox="0 0 40 40" fill="none"><circle cx="18" cy="18" r="14" stroke="#8e9fff" stroke-width="5"/><path d="M28 28L37 37" stroke="#8e9fff" stroke-width="5" stroke-linecap="round"/><path d="M9 21L15 15L20 20L27 12" stroke="#65f2cb" stroke-width="3.5" stroke-linejoin="round"/></svg>SolScope</div>
-<form id="search"><svg width="18" height="18" viewBox="0 0 20 20" stroke="#b6c4dc" stroke-width="2" fill="none"><circle cx="8" cy="8" r="6"/><path d="m13 13 6 6"/></svg><input aria-label="Search Solana pools" id="q" required maxlength="100" placeholder="Token, mint or pool address"><button>Search</button></form><span id="network">Solana</span><a href="#method">Methodology</a></header></nav>
+<form id="search"><svg width="18" height="18" viewBox="0 0 20 20" stroke="#b6c4dc" stroke-width="2" fill="none"><circle cx="8" cy="8" r="6"/><path d="m13 13 6 6"/></svg><input aria-label="Search crypto markets" id="q" required maxlength="100" placeholder="Coin, ticker or Solana mint"><button>Search</button></form><span id="network">Markets</span><a href="#method">Methodology</a></header></nav>
 <main><div class="row line"><div class="row wrap"><span class="badge" id="mode"></span><span id="state" aria-live="polite">Loading pools…</span></div><div><button id="refresh">Refresh</button> <button id="demo">Demo</button></div></div>
-<p id="notice" role="status"></p><div class="tabs" id="pools"></div>
+<div id="matches"></div><section hidden id="market"><div class="row wrap"><h2 id="asset"></h2><button id="again">All matches</button></div><small>CoinGecko market price · USD</small><div class="row wrap"><strong class="big" id="quote"></strong><b id="daily"></b></div><p id="volume"></p><small id="asof"></small></section><p id="notice" role="status"></p><div id="analysis" hidden><div class="tabs" id="pools"></div>
 <div class="row identity"><div class="coin" id="ticker"><div class="icon" id="icon"></div><div><h1 id="pair"></h1><div id="identityLinks" class="muted"></div></div></div><div class="muted" id="venue"></div></div>
-<div class="grid"><section><div class="row wrap"><h2>Base token price</h2><div id="ranges"><button data-n="1">24H</button><button data-n="7">7D</button><button data-n="30">30D</button></div></div>
-<div class="row wrap" style="justify-content:flex-start"><span class="big" id="price"></span><b id="change"></b></div><div id="chart"></div><p id="chartNote" class="muted"></p></section>
+<div class="grid"><section><div class="row wrap"><h2>Solana pool price · USD</h2><div id="ranges"><button data-n="1">24H</button><button data-n="7">7D</button><button data-n="30">30D</button></div></div>
+<div class="row wrap" style="justify-content:flex-start"><span class="big" id="price"></span><b id="change"></b></div><p id="gap" class="caption"></p><div id="chart"></div><p id="chartNote" class="muted"></p></section>
 <article class="dark"><div class="row"><h2>Pool stress</h2><small>24 hours</small></div><div id="dial"></div><div id="drivers"></div><p class="caption" id="insight"></p></article></div>
 <div class="metrics" id="metrics"></div>
 <section><div class="row wrap"><h2>Compare pools</h2><small>Sorted by liquidity · USD</small></div><p id="summary" class="caption"></p><div class="pane"><table><thead><tr><th>Exchange / pool</th><th>Pair</th><th>Liquidity</th><th>Volume 24h</th><th>Stress</th><th id="impactTitle"></th></tr></thead><tbody id="table"></tbody></table></div></section>
 <div class="grid" style="margin-top:16px"><section><div class="row wrap"><h2>Trade impact simulator</h2><b class="val" id="amount"></b></div><label for="order" class="muted">Order size · $10 to $100,000</label><input id="order" type="range" min="1" max="5" step=".01" value="3"><div class="row wrap" id="estimate"></div><p class="caption">Estimated shortfall in tokens received against the spot quote. Assumes equal-value reserves and a constant-product pool. Fees, routing and concentrated liquidity can change the outcome.</p></section>
 <section><h2>Trade activity</h2><div id="flow"></div><h3 class="thin">Holder concentration</h3><div id="holders" class="caption"></div></section></div>
-<details id="method"><summary>How SolScope calculates pool stress</summary><p>We measure conditions in one Solana pool. The score is a heuristic, not a probability or a safety rating. A low score cannot rule out fraud, concentrated ownership or a loss.</p><p>Depth contributes 40 × 100,000 / (100,000 + USD liquidity). Turnover contributes 25 × t / (t + 3), where t is 24-hour USD volume divided by liquidity. Movement contributes 35 × m / (m + 15), where m is the absolute 24-hour percentage change. Rounded totals below 30 are lower, 30–59 elevated and 60+ high. These calibration choices have not been backtested. High turnover may also reflect healthy trading. Missing inputs suppress the score.</p><p>Trade impact equals order / (order + half the liquidity). The comparisons cover only returned pools and use a fixed dollar order. Compare matching mints and quote currencies. The chart shows available USD closes. The 24-hour change is always labeled separately. Market cap and fully diluted valuation (FDV) refer to the base token. Top-ten holdings may include exchanges and contracts.</p></details>
-</main><footer class="row wrap"><span>Data provided by <a href="https://www.coingecko.com/en/api">CoinGecko</a> · <a href="https://www.geckoterminal.com/">GeckoTerminal</a></span><span>SolScope v2 · <a href="https://github.com/mohacoinz/SolScope">Mohamed Salad</a></span></footer>
+</div><details id="method"><summary>How SolScope calculates pool stress</summary><p>We measure conditions in one Solana pool. The score is a heuristic, not a probability or a safety rating. A low score cannot rule out fraud, concentrated ownership or a loss.</p><p>Depth contributes 40 × 100,000 / (100,000 + USD liquidity). Turnover contributes 25 × t / (t + 3), where t is 24-hour USD volume divided by liquidity. Movement contributes 35 × m / (m + 15), where m is the absolute 24-hour percentage change. Rounded totals below 30 are lower, 30–59 elevated and 60+ high. These calibration choices have not been backtested. High turnover may also reflect healthy trading. Missing inputs suppress the score.</p><p>Trade impact equals order / (order + half the liquidity). The comparisons cover only returned pools and use a fixed dollar order. Compare matching mints and quote currencies. The chart shows available USD closes. The 24-hour change is always labeled separately. Market cap and fully diluted valuation (FDV) refer to the base token. Top-ten holdings may include exchanges and contracts.</p></details>
+</main><footer class="row wrap"><span>Data provided by <a href="https://www.coingecko.com/en/api">CoinGecko</a> · <a href="https://www.geckoterminal.com/">GeckoTerminal</a></span><span>SolScope v3 · <a href="https://github.com/mohacoinz/SolScope">Mohamed Salad</a></span></footer>
 <script>(()=>{
 const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v, esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), short=s=>s?s.slice(0,5)+'…'+s.slice(-5):'—',num=x=>x==null||x===''||!Number.isFinite(+x)?null:+x,fmt=x=>x==null?'—':x.toLocaleString('en-US',{maximumFractionDigits:2}),money=x=>x==null?'—':'$'+x.toLocaleString('en-US',{notation:'compact',maximumFractionDigits:2}),price=x=>x==null?'—':'$'+x.toLocaleString('en-US',{maximumSignificantDigits:6}),pct=x=>x==null?'—':(x>0?'+':'')+fmt(x)+'%',addr=s=>/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s||'')
 let rows=[],pool,days=1,epoch=0,serial=0,chartId=0,query='',demo=true,loading=false
@@ -33,13 +33,54 @@ return j.data.filter(x=>x.id?.startsWith('solana_')).map(x=>{
 let a=x.attributes,k=x.relationships||{},base=k.base_token?.data?.id||'',b=meta.get(base)||{},dex=k.dex?.data?.id,tx=a.transactions?.h24
 return {name:a.name||'Unknown pair',id:a.address,mint:base.replace(/^solana_/,''),dex:meta.get(dex)?.name||dex||'Unknown DEX',logo:b.image_url,cg:b.coingecko_coin_id,price:num(a.base_token_price_usd),r:num(a.reserve_in_usd),v:num(a.volume_usd?.h24),c:num(a.price_change_percentage?.h24),cap:num(a.market_cap_usd),fdv:num(a.fdv_usd),buy:num(tx?.buys),sell:num(tx?.sells)}
 }).filter(p=>addr(p.id)).sort((a,b)=>(b.r||0)-(a.r||0))}
-async function search(q){q=q.trim();if(!q)return;let ticket=++epoch;loading=true;put('notice','Searching Solana for “'+(addr(q)?short(q):q)+'”… Current selection stays visible.');try{
-let j=await api('search/pools?network=solana&include=base_token,quote_token,dex&query='+encodeURIComponent(q));if(ticket!==epoch)return
-let list=normalize(j);if(addr(q))list=list.filter(p=>p.id===q||p.mint===q)
-if(!list.length){put('notice','No matching pools for “'+(addr(q)?short(q):q)+'”. Previous results are still shown. Try a base mint.');return}
-query=q;demo=false;rows=list;put('notice','');put('mode','Live lookup');$('mode').className='badge live';put('state',j.provider+' · '+(addr(q)?short(q):q)+' · '+new Date().toLocaleTimeString());pick(0)
-}catch{if(ticket===epoch)put('notice','Lookup unavailable for “'+(addr(q)?short(q):q)+'”. Previous results are still shown. Retry later.')}finally{if(ticket===epoch)loading=false}}
-function example(){epoch++;loading=false;demo=true;query='';$('q').value='';put('notice','');put('mode','Demo');$('mode').className='badge';put('state','Illustrative data · Fictional pools')
+let selected=null,reference=null
+async function cg(path){
+ const r=await fetch('https://api.coingecko.com/api/v3/'+path,{signal:AbortSignal.timeout(12000)})
+ if(!r.ok)throw Error(r.status===429?'CoinGecko request limit reached. Please wait and refresh.':'CoinGecko unavailable. Try again later.')
+ return r.json()
+}
+function clearView(){
+ ++chartId;++serial;reference=null
+ $('analysis').hidden=true;$('market').hidden=true;$('matches').replaceChildren()
+}
+async function lookup(q,coin=null){
+ q=q.trim();if(!q)return
+ const t=++epoch;clearView();query=q;selected=coin;demo=false;put('mode','Searching');put('state',q);put('notice','Looking up market data…')
+ if(addr(q)){put('mode','Solana address');put('notice','Looking up exact address…');return pools(q,t)}
+ try{
+ if(!coin){
+ const j=await cg('search?query='+encodeURIComponent(q));if(t!==epoch)return
+ const choices=(j.coins||[]).filter(c=>c.id&&c.name)
+ put('mode','All networks');put('notice',choices.length?'Choose a CoinGecko listing. Different projects can share a ticker.':'No matching listing. Try the full project name or a Solana mint.')
+ for(const c of choices){let b=document.createElement('button');b.textContent=c.name+' · '+String(c.symbol).toUpperCase()+'  /  '+c.id+(c.market_cap_rank?'  #'+c.market_cap_rank:'');b.onclick=()=>lookup(q,c);$('matches').append(b)}
+ return
+ }
+ const data=await cg('coins/'+encodeURIComponent(coin.id)+'?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false')
+ if(t!==epoch)return
+ if(data.id!==coin.id)throw Error('Listing mismatch. Please search again.')
+ const m=data.market_data||{},usd=num(m.current_price?.usd),stamp=m.last_updated||data.last_updated
+ reference=usd>0?usd:null
+ put('mode','Market overview');put('state','CoinGecko · '+data.id);put('notice','')
+ $('market').hidden=false;put('asset',data.name+' · '+data.symbol.toUpperCase())
+ put('quote',reference?price(reference):'Price unavailable');put('daily',pct(num(m.price_change_percentage_24h))+' · 24h')
+ put('volume','Market cap '+money(num(m.market_cap?.usd))+'   ·   24h volume '+money(num(m.total_volume?.usd)))
+ put('asof',stamp?'Provider update · '+new Date(stamp).toLocaleString():'Update time unavailable')
+ $('again').onclick=()=>lookup(q)
+ const mint=data.id==='solana'?'So11111111111111111111111111111111111111112':data.platforms?.solana
+ if(!addr(mint)){put('notice','No Solana mint linked to this listing. Only the market overview is available.');return}
+ put('notice','Checking Solana pools for this mint…');await pools(mint,t)
+ }catch(e){if(t===epoch){put('mode','Unavailable');put('notice',e.message.startsWith('CoinGecko')?e.message:'Market lookup failed. Check your connection or retry later.')}}
+}
+async function pools(key,t){
+ try{
+ const j=await api('search/pools?network=solana&include=base_token,quote_token,dex&query='+encodeURIComponent(key))
+ if(t!==epoch)return
+ rows=normalize(j).filter(p=>p.mint===key||(!selected&&p.id===key))
+ if(!rows.length){put('notice','No matching Solana base-token pool found.');return}
+ $('analysis').hidden=false;put('notice',j.provider+' · '+(selected?'Matched by Solana mint':'Address lookup only. Token identity unverified.')+' · '+new Date().toLocaleTimeString());pick(0)
+ }catch{if(t===epoch)put('notice','Solana pool data unavailable. Try refreshing later.')}
+}
+function example(){clearView();selected=null;$("analysis").hidden=false;epoch++;loading=false;demo=true;query='';$('q').value='';put('notice','');put('mode','Demo');$('mode').className='badge';put('state','Illustrative data · Fictional pools')
 rows=[['Aurora',842000,1496800,8.42,2164,1338],['Lagoon',121500,421900,9.21,817,612],['Reef',18400,143500,-23.7,421,772]].map(([dex,r,v,c,buy,sell],i)=>({dex,r,v,c,buy,sell,id:'Sample '+(i+1),mint:'Sample',name:'CORAL / USDC',price:[2.418,2.403,2.372][i],cap:84200000,fdv:241800000}));pick(0)}
 function meter(n,color){return '<div class="meter"><div style="width:'+Math.min(100,Math.max(0,n))+'%;background:'+color+'"></div></div>'}
 function risk(p){let s=score(p);if(!s){put('dial','Unavailable');put('drivers','');put('insight','Liquidity, daily volume and price change are all required.');return}
@@ -58,7 +99,7 @@ let tabs=$('pools'),button=tabs.children[i];tabs.scrollLeft=button.offsetLeft-ta
 put('pair',p.name);put('icon',p.name[0]);if(!demo&&/^https:\/\/(?:assets|coin-images)\.coingecko\.com\//.test(p.logo)){let im=new Image;im.alt='';im.onload=()=>{if(token===serial)$('icon').replaceChildren(im)};im.src=p.logo}
 $('identityLinks').innerHTML=demo?'Example token · Simulated prices':(addr(p.mint)?'<a href="https://solscan.io/token/'+p.mint+'" target="_blank" rel="noopener">Mint '+short(p.mint)+'</a>':'Mint unavailable')+' · '+(p.cg?'<a href="https://www.coingecko.com/en/coins/'+encodeURIComponent(p.cg)+'">CoinGecko listing</a>':'Listing unconfirmed')
 $('venue').innerHTML=esc(p.dex)+' · '+(demo?p.id:'<a href="https://www.geckoterminal.com/solana/pools/'+p.id+'" target="_blank" rel="noopener">Pool '+short(p.id)+'</a>')
-put('price',price(p.price));put('change',pct(p.c)+' · 24h');$('change').className=p.c==null?'muted':p.c>=0?'pos':'neg'
+put('gap',reference&&p.price>0?pct((p.price/reference-1)*100)+' vs CoinGecko market price · quotes may update at different times.':'Single pool quote only');put('price',price(p.price));put('change',pct(p.c)+' · 24h');$('change').className=p.c==null?'muted':p.c>=0?'pos':'neg'
 $('metrics').innerHTML=[['Pool liquidity',p.r],['Volume · 24h',p.v],['Market cap',p.cap],['FDV',p.fdv]].map(([l,v])=>'<article><small>'+l+'</small><span class="val" title="'+price(v)+'">'+money(v)+'</span></article>').join('')
 let share=100*p.buy/(p.buy+p.sell)
 $('flow').innerHTML=p.buy==null||p.sell==null||!isFinite(share)?'No trade breakdown available':'<div class="row caption"><b class="pos">'+fmt(p.buy)+' buys</b><b class="neg">'+fmt(p.sell)+' sells</b></div>'+meter(share,'#14b89a').replace('class="meter"','class="meter" style="background:#fa8195"')+'<small>'+fmt(share)+'% buys by count · 24h</small>'
@@ -82,10 +123,10 @@ $('chart').innerHTML=svg+'<path id="cursor" stroke="#4054cd" stroke-dasharray="3
 function inspect(e){if(!$('tip'))return;let x=e.clientX-$('chart').getBoundingClientRect().left,[t,v]=points.reduce((a,b)=>Math.abs(X(a[0])-x)<Math.abs(X(b[0])-x)?a:b);$('cursor').setAttribute('d','M'+X(t)+' 5V'+h);put('tip',new Date(t).toLocaleString('en-GB',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})+' · '+price(v));$('tip').hidden=false;$('tip').style.left=Math.max(0,Math.min(w-$('tip').offsetWidth,x-70))+'px'}
 $('chart').onpointermove=inspect;$('chart').onpointerdown=inspect;$('chart').onpointerleave=()=>{if($('tip')){$('tip').hidden=true;$('cursor').removeAttribute('d')}}}
 document.querySelector('nav a').onclick=()=>$('method').open=true
-$('search').onsubmit=e=>{e.preventDefault();search($('q').value)}
-$('refresh').onclick=()=>search(query||$('q').value.trim()||'SOL')
+$('search').onsubmit=e=>{e.preventDefault();lookup($('q').value)}
+$('refresh').onclick=()=>lookup(query||$('q').value.trim()||'SOL',selected)
 $('demo').onclick=example;$('order').oninput=simulate
 document.onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.index!=null)pick(+b.dataset.index);if(b.dataset.n){days=+b.dataset.n;chart()}}
-window.onresize=draw;example();search('So11111111111111111111111111111111111111112')
+window.onresize=draw;lookup('Solana',{id:'solana'})
 
 })();</script></body></html>
