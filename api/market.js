@@ -1,6 +1,8 @@
 const buckets = new Map()
 const address = '[1-9A-HJ-NP-Za-km-z]{32,44}'
 const routes = [
+  /^coins\/[a-z0-9][a-z0-9_-]{0,99}\/ohlc\?vs_currency=usd&days=(1|7|30)$/,
+  /^onchain\/networks\/solana\/trending_pools$/, 
   new RegExp('^onchain/search/pools[?]network=solana&include=base_token,quote_token,dex&query='+address+'$'),
   new RegExp('^onchain/networks/solana/tokens/'+address+'/info$'),
   new RegExp('^onchain/networks/solana/pools/'+address+'/ohlcv/(hour|day)[?]aggregate=(1|4)&currency=usd&token=base&limit=(24|42|30)$'),
@@ -33,7 +35,7 @@ module.exports = async (req,res) => {
     const j=await r.json()
     if(!j||j.error||j.status?.error_code)return fail(502,'Provider unavailable')
     let result=j
-    if(route.startsWith('coins/')){
+    if(route.startsWith('coins/')&&!route.includes('/ohlc?')){
       const m=j.market_data||{}
       result={id:j.id,name:j.name,symbol:j.symbol,platforms:{solana:j.platforms?.solana},last_updated:j.last_updated,
         market_data:{current_price:{usd:m.current_price?.usd},market_cap:{usd:m.market_cap?.usd},total_volume:{usd:m.total_volume?.usd},price_change_percentage_24h:m.price_change_percentage_24h,last_updated:m.last_updated}}
