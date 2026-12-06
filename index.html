@@ -16,14 +16,15 @@
 <div class="grid" style="margin-top:16px"><section><div class="row wrap"><h2>Trade impact simulator</h2><b class="val" id="amount"></b></div><label for="order" class="muted">Order size · $10 to $100,000</label><input id="order" type="range" min="1" max="5" step=".01" value="3"><div class="row wrap" id="estimate"></div><p class="caption">Estimated shortfall in tokens received against the spot quote. Assumes equal-value reserves and a constant-product pool. Fees, routing and concentrated liquidity can change the outcome.</p></section>
 <section><h2>Trade activity</h2><div id="flow"></div><h3 class="thin">Holder concentration</h3><div id="holders" class="caption"></div></section></div>
 </div><details id="method"><summary>How SolScope calculates pool stress</summary><p>We measure conditions in one Solana pool. The score is a heuristic, not a probability or a safety rating. A low score cannot rule out fraud, concentrated ownership or a loss.</p><p>Depth contributes 40 × 100,000 / (100,000 + USD liquidity). Turnover contributes 25 × t / (t + 3), where t is 24-hour USD volume divided by liquidity. Movement contributes 35 × m / (m + 15), where m is the absolute 24-hour percentage change. Rounded totals below 30 are lower, 30–59 elevated and 60+ high. These calibration choices have not been backtested. High turnover may also reflect healthy trading. Missing inputs suppress the score.</p><p>Trade impact equals order / (order + half the liquidity). The comparisons cover only returned pools and use a fixed dollar order. Compare matching mints and quote currencies. The chart shows available USD closes. The 24-hour change is always labeled separately. Market cap and fully diluted valuation (FDV) refer to the base token. Top-ten holdings may include exchanges and contracts.</p></details>
-</main><footer class="row wrap"><span>Data provided by <a href="https://www.coingecko.com/en/api">CoinGecko</a> · <a href="https://www.geckoterminal.com/">GeckoTerminal</a></span><span>SolScope v3 · <a href="https://github.com/mohacoinz/SolScope">Mohamed Salad</a></span></footer>
+</main><footer class="row wrap"><span>Data provided by <a href="https://www.coingecko.com/en/api">CoinGecko</a> · <a href="https://www.geckoterminal.com/">GeckoTerminal</a></span><span>SolScope v3.1 · <a href="https://github.com/mohacoinz/SolScope">Mohamed Salad</a></span></footer>
 <script>(()=>{
 const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v, esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), short=s=>s?s.slice(0,5)+'…'+s.slice(-5):'—',num=x=>x==null||x===''||!Number.isFinite(+x)?null:+x,fmt=x=>x==null?'—':x.toLocaleString('en-US',{maximumFractionDigits:2}),money=x=>x==null?'—':'$'+x.toLocaleString('en-US',{notation:'compact',maximumFractionDigits:2}),price=x=>x==null?'—':'$'+x.toLocaleString('en-US',{maximumSignificantDigits:6}),pct=x=>x==null?'—':(x>0?'+':'')+fmt(x)+'%',addr=s=>/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s||'')
 let rows=[],pool,days=1,epoch=0,serial=0,chartId=0,query='',demo=true,loading=false
-const backend=false
+const backend=location.protocol==='https:'&&!location.hostname.endsWith('.github.io')
+const proxy=path=>'/api/market?path='+encodeURIComponent(path)
 async function api(path){
-for(const [base,provider] of [...(backend?[['/api/','CoinGecko']]:[]),['https://api.coingecko.com/api/v3/onchain/','CoinGecko'],['https://api.geckoterminal.com/api/v2/','GeckoTerminal']]){
-try{const r=await fetch(base+path,{signal:AbortSignal.timeout(6500)});if(!r.ok)continue;let j=await r.json();if(j.data)return {...j,provider:r.headers.get('X-Provider')||provider}}catch{}}
+for(const [base,provider] of [...(backend?[['proxy','CoinGecko Pro']]:[]),['https://api.coingecko.com/api/v3/onchain/','CoinGecko'],['https://api.geckoterminal.com/api/v2/','GeckoTerminal']]){
+try{const r=await fetch(base==='proxy'?proxy('onchain/'+path):base+path,{signal:AbortSignal.timeout(6500)});if(!r.ok)continue;let j=await r.json();if(j.data)return {...j,provider:r.headers.get('X-Provider')||provider}}catch{}}
 throw Error('Data unavailable')}
 function score(p){if(!(p.r>0)||p.v==null||p.v<0||p.c==null)return null
 let t=p.v/p.r,m=Math.abs(p.c),parts=[40*1e5/(1e5+p.r),25*t/(t+3),35*m/(m+15)]
@@ -35,6 +36,10 @@ return {name:a.name||'Unknown pair',id:a.address,mint:base.replace(/^solana_/,''
 }).filter(p=>addr(p.id)).sort((a,b)=>(b.r||0)-(a.r||0))}
 let selected=null,reference=null
 async function cg(path){
+ if(backend)try{
+ const pro=await fetch(proxy(path),{signal:AbortSignal.timeout(7500)})
+ if(pro.ok&&pro.headers.get('X-Provider')==='CoinGecko Pro')return {...await pro.json(),source:'CoinGecko Pro'}
+ }catch{}
  const r=await fetch('https://api.coingecko.com/api/v3/'+path,{signal:AbortSignal.timeout(12000)})
  if(!r.ok)throw Error(r.status===429?'CoinGecko request limit reached. Please wait and refresh.':'CoinGecko unavailable. Try again later.')
  return r.json()
@@ -60,7 +65,7 @@ async function lookup(q,coin=null){
  if(data.id!==coin.id)throw Error('Listing mismatch. Please search again.')
  const m=data.market_data||{},usd=num(m.current_price?.usd),stamp=m.last_updated||data.last_updated
  reference=usd>0?usd:null
- put('mode','Market overview');put('state','CoinGecko · '+data.id);put('notice','')
+ put('mode','Market overview');put('state',(data.source||'CoinGecko public')+' · '+data.id);put('notice','')
  $('market').hidden=false;put('asset',data.name+' · '+data.symbol.toUpperCase())
  put('quote',reference?price(reference):'Price unavailable');put('daily',pct(num(m.price_change_percentage_24h))+' · 24h')
  put('volume','Market cap '+money(num(m.market_cap?.usd))+'   ·   24h volume '+money(num(m.total_volume?.usd)))
